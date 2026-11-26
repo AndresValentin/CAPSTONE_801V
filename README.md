@@ -12,7 +12,7 @@
 
 **Qué problema resuelve.** Hoy cada reporte se le pide al equipo técnico y espera su turno, y cada cambio reinicia el proceso. Conectar un chatbot directo a la base resolvería la espera, pero la IA podría inventar SQL o mostrar datos que el usuario no debe ver. RootSmart responde en minutos **sin entregarle a la IA el control de los datos**: la IA solo propone un plan, el backend lo valida contra un catálogo autorizado y los permisos del usuario, y arma un SQL parametrizado de solo lectura.
 
-El caso de estudio usa **datos sintéticos** del negocio asegurador (más de 105 mil registros entre 2024 y 2026): 5.000 clientes, 12.000 ítems asegurados, 13.200 movimientos de prima, 71.990 cuotas y 8.000 siniestros.
+La base de datos del proyecto contiene información del negocio asegurador entre 2024 y 2026 (más de 105 mil registros): 5.000 clientes, 12.000 ítems asegurados, 13.200 movimientos de prima, 71.990 cuotas y 8.000 siniestros.
 
 ## Tecnologías
 
@@ -54,7 +54,7 @@ Flujo de una consulta:
 5. El backend arma el SQL solo con fragmentos del catálogo y valores como parámetros, y lo ejecuta como `bi_lector`, que solo puede leer.
 6. Cada consulta queda auditada (usuario, pregunta, plan, SQL y tokens) y el frontend muestra el dashboard. Cambiar un filtro recalcula sin volver a usar la IA.
 
-Más detalle en el [Documento de diseño y gestión ágil](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/RootSmart_Documento_Diseno_y_Gestion_Agil.docx), la [Especificación funcional](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/RootSmart_Especificacion_Funcional.docx) y el [Modelo de datos](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/MODELO_DATOS.md).
+Más detalle (diagramas de arquitectura, entidad-relación y UML) en el [Documento de diseño](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/RootSmart_05_Documento_de_Diseno.docx), la [Especificación funcional](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/RootSmart_Especificacion_Funcional.docx) y el [Modelo de datos](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/MODELO_DATOS.md).
 
 ## Cómo ejecutar el proyecto localmente
 
@@ -127,10 +127,25 @@ Los tres forman el equipo de desarrollo: participan en desarrollo y revisión y 
 El equipo trabajó con **Scrum**:
 
 - **7 sprints de 2 semanas**, entre agosto y noviembre de 2026.
-- **Product Backlog en Jira**: 9 épicas y 19 historias de usuario (claves `BIC-10` a `BIC-44`), priorizadas por el Product Owner.
+- **Product Backlog en [Jira](https://duoc-capstone.atlassian.net/jira/software/projects/BIC/boards/34/backlog)** (proyecto BIC): 9 épicas, 19 historias de usuario y 15 tareas (claves `BIC-10` a `BIC-44`), priorizadas por el Product Owner.
 - Ceremonias: sprint planning, daily, sprint review con demostración del incremento y retrospectiva.
 - Integración en GitHub mediante ramas y pull requests revisados por otro integrante.
-- Definition of Done, sprint backlogs, retrospectivas y plan de pruebas en el [Documento de diseño y gestión ágil](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/RootSmart_Documento_Diseno_y_Gestion_Agil.docx).
+
+### Documentos de la metodología
+
+Están en [`Fase 2/Evidencias Proyecto/Evidencias de documentación`](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n), con un [índice](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/README.md) que relaciona cada artefacto pedido con su archivo.
+
+| N.º | Documento | Contenido |
+|---|---|---|
+| 1 | [Product Vision](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/RootSmart_01_Product_Vision.docx) | Problema, usuarios y propuesta de valor |
+| 2 | [Product Backlog priorizado](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/RootSmart_02_Product_Backlog.docx) | Épicas e historias de usuario con prioridad MoSCoW y estado |
+| 3 | [Sprint Backlog por sprint](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/RootSmart_03_Sprint_Backlog.docx) | Objetivo, elementos y lo desarrollado en cada uno de los 7 sprints |
+| 4 | [Definition of Done](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/RootSmart_04_Definition_of_Done.docx) | DoD y criterios de aceptación de cada historia |
+| 5 | [Documento de diseño](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/RootSmart_05_Documento_de_Diseno.docx) | Arquitectura, modelo de datos, UML, API, Docker y requisitos no funcionales |
+| 6 | [Evidencia de retrospectivas](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/RootSmart_06_Evidencia_Retrospectivas.docx) | Qué funcionó, qué no y qué mejoró el equipo |
+| 7 | [Plan de pruebas y evidencias](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/RootSmart_07_Plan_de_Pruebas.docx) | Estrategia, casos de prueba, pruebas por sprint y resultados |
+| 8 | [Manual técnico y de despliegue](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/RootSmart_08_Manual_Tecnico_y_Despliegue.docx) | Instalación con Docker Compose, variables de entorno y operación |
+| 9 | [Documento de cierre e innovación](seccion/grupo5/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/RootSmart_09_Documento_de_Cierre_e_Innovacion.docx) | Resultados, innovación, lecciones aprendidas y trabajo futuro |
 
 ## Estructura del repositorio
 
@@ -144,7 +159,7 @@ seccion/grupo5/
 │   ├── Evidencias individuales/
 │   └── Evidencias Proyecto/
 │       ├── Presentación Proyecto.pptx
-│       ├── Evidencias de documentación/   Especificación, modelo de datos, diseño y gestión ágil
+│       ├── Evidencias de documentación/   Documentos de Scrum (01–09), especificación y modelo de datos
 │       └── Evidencias de sistema/
 │           ├── Levantamiento Database/    Scripts SQL 00–21
 │           └── RootSmart/                 backend, frontend, docker-compose
