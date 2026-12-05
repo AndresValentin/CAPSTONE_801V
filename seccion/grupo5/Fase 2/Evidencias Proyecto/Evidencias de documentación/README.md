@@ -33,3 +33,4 @@ Documentos del marco ágil (Scrum) que pide el anexo «Artefactos y documentos s
 - [RootSmart_Especificacion_Funcional.docx](RootSmart_Especificacion_Funcional.docx): los 22 requisitos funcionales (RF-001 a RF-022) vinculados a las historias de Jira.
 - [MODELO_DATOS.md](MODELO_DATOS.md): detalle de esquemas, tablas, columnas y reglas de integridad.
 - [RootSmart_Documento_Diseno_y_Gestion_Agil.docx](RootSmart_Documento_Diseno_y_Gestion_Agil.docx): versión integrada (v1.1) que reúne los artefactos en un solo archivo.
+- [Versiones anteriores](Versiones%20anteriores/README.md): especificación funcional (BI Copilot v0.2) y primer modelo de datos, recuperados de otras ramas.
